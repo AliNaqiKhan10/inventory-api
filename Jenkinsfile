@@ -6,6 +6,11 @@ pipeline {
         timeout(time: 15, unit: 'MINUTES')
     }
 
+    triggers {
+        // Checks GitHub every minute and runs only when main has changed.
+        pollSCM('* * * * *')
+    }
+
     environment {
         IMAGE = "inventory-api:${env.BUILD_NUMBER}"
         CONTAINER = 'inventory-api'
