@@ -1,0 +1,14 @@
+[Unit]
+Description={{ item.name }}
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User={{ item.name }}
+Group={{ item.name }}
+ExecStart={{ item.exec }}
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
